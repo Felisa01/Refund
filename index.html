@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kalkulator Refund Felisaaps</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#ffe6f0, #ffd1e6);
+  padding: 18px;
+}
+
+.container {
+  max-width: 440px;
+  margin: auto;
+  background: #fff7fb;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 8px 22px rgba(255,0,128,0.18);
+  border: 2px solid #ffd3e8;
+}
+
+.brand {
+  text-align: center;
+  font-weight: 700;
+  color: #ff3f9e;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  background: #ffe0ee;
+  padding: 6px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  color: #b10052;
+}
+
+.tab.active {
+  background: #ff4fa3;
+  color: white;
+}
+
+label {
+  font-weight: 700;
+  color: #b10052;
+  margin-top: 12px;
+  display: block;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 14px;
+  border: 1.6px solid #ffb6d6;
+  margin-top: 6px;
+}
+
+button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#ff4fa3,#ff2f8e);
+  color: white;
+  font-weight: 800;
+  border: none;
+}
+
+.result-box {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #fff0f7;
+  border: 1.5px dashed #ff9ac8;
+  text-align: center;
+  font-weight: 700;
+  color: #b10052;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="brand">💖 Kalkulator Refund Felisaaps</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('refund')">Refund</button>
+  <button class="tab" onclick="showTab('hari')">Hitung Hari</button>
+</div>
+
+<div id="refund">
+<label>Harga Beli (Rp)</label>
+<input id="harga" type="number">
+
+<label>Sisa Masa Aktif (Hari)</label>
+<input id="sisa" type="number">
+
+<label>Total Durasi (Hari)</label>
+<input id="total" type="number">
+
+<label>Service Fee</label>
+<select id="fee">
+  <option value="1">1 — pemakaian kurang seminggu</option>
+  <option value="0.9">0.9 — belum pernah claim garansi</option>
+  <option value="0.7">0.7 — sudah pernah claim garansi 1–2x</option>
+  <option value="0.6">0.6 — sudah pernah claim garansi 3x</option>
+</select>
+
+<button onclick="hitungRefund()">Hitung Refund</button>
+
+<div class="result-box" id="hasilRefund">Masukkan data lalu hitung</div>
+</div>
+
+<div id="hari" class="hidden">
+<label>Tanggal Mulai</label>
+<input id="tanggalMulai" type="date">
+
+<label>Tanggal Akhir</label>
+<input id="tanggalAkhir" type="date">
+
+<button onclick="hitungHari()">Hitung Hari</button>
+
+<div class="result-box" id="hasilHari"></div>
+</div>
+
+</div>
+
+<script>
+function showTab(tab) {
+  document.getElementById("refund").classList.add("hidden");
+  document.getElementById("hari").classList.add("hidden");
+
+  document.querySelectorAll(".tab").forEach(btn => btn.classList.remove("active"));
+
+  if (tab === "refund") {
+    document.getElementById("refund").classList.remove("hidden");
+    document.querySelectorAll(".tab")[0].classList.add("active");
+  } else {
+    document.getElementById("hari").classList.remove("hidden");
+    document.querySelectorAll(".tab")[1].classList.add("active");
+  }
+}
+
+function hitungRefund() {
+  let harga = parseFloat(document.getElementById("harga").value) || 0;
+  let sisa = parseFloat(document.getElementById("sisa").value) || 0;
+  let total = parseFloat(document.getElementById("total").value) || 1;
+  let rate = parseFloat(document.getElementById("fee").value);
+
+  let refund = harga * (sisa / total) * rate;
+
+  document.getElementById("hasilRefund").innerHTML =
+    "Refund:<br><b>Rp " + refund.toFixed(0) + "</b>";
+}
+
+function hitungHari() {
+  let mulai = new Date(document.getElementById("tanggalMulai").value);
+  let akhir = new Date(document.getElementById("tanggalAkhir").value);
+
+  let selisih = Math.floor((akhir - mulai) / (1000 * 60 * 60 * 24));
+
+  document.getElementById("hasilHari").innerHTML =
+    "Selisih Hari:<br><b>" + selisih + " hari</b>";
+
+  document.getElementById("sisa").value = selisih;
+}
+</script>
+
+</body>
+</html>
